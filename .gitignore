@@ -1,0 +1,6 @@
+target/
+source/
+*.exe
+*-test.png
+test-error.txt
+__pycache__/
