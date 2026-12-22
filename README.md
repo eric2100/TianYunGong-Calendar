@@ -1,8 +1,20 @@
-# 西螺天云宮萬年曆 R5
+# 西螺天云宮萬年曆 R5.2.1
 
-[下載最新版](https://github.com/eric2100/TianYunGong-Calendar/releases/latest) · Windows x64，免安裝，無需 WinRust。請先將執行檔放到固定位置再開啟。
+這是 Windows x64 單機版，免安裝 WinRust。日期、節氣與提醒都使用內附資料，程式不連網。若要使用 WinRust 搜尋指令，請查看 [LunarClock 商店版](https://github.com/eric2100/WinRust-LunarClock/tree/main/winrust-mod)。
 
-![月曆](calendar.png)
+## 從原始碼編譯
+請先安裝 Windows x64 Rust stable MSVC、Visual Studio C++ 建置工具及 Windows SDK。首次編譯時 Cargo 會下載套件。
+
+```powershell
+cargo test --manifest-path calendar/Cargo.toml --locked --release -- --test-threads=1
+./calendar/build.ps1
+```
+
+執行檔為 `target/release/almanac.exe`。測試包含 1900 至 2200 年、閏月、提醒去重、無效日期與版本檢查。若要實測背景通知，請在有互動桌面的 Windows 執行 `cargo test --manifest-path calendar/Cargo.toml --release real_tray_alert -- --ignored`，會短暫顯示一個測試提醒。
+
+[曆法與提醒](calendar/src/model.rs) · [主畫面](calendar/src/ui.rs) · [設定面板](calendar/src/panels.rs) · [自動測試](.github/workflows/calendar-rust.yml)
+
+ChatGPT AI 協助將舊版 C# 桌面程式移植到 Rust、整理測試與文件。舊程式和舊版說明保留在 [legacy](legacy/)，不參與目前編譯。部分桌面截圖沿用舊版。
 
 ## 使用方式
 
@@ -16,11 +28,3 @@
 ## 資料來源
 
 農曆與宜忌以 6tail lunar_python 1.5.0、OpenCC 產生。神明名稱和日期參考[臺灣神明生日一覽表](https://www.sim.org.tw/festival146.html)，沿用 R4 八位常用名稱，部分別名與多日期取常用或首筆。各地紀念日不同，請依宮廟公告自行調整。參考[天云宮萬年曆](https://www.tianyungong.org/calendar)欄位，非宮方或 WinRust 官方發行。第三方授權見 Licenses。
-
-## 驗證
-
-使用 Windows x64、.NET Framework 4.8 和 PowerShell。在專案根目錄執行 `powershell -NoProfile -File calendar/build.ps1`，再執行 `Start-Process .\target\release\almanac.exe -ArgumentList '--test' -Wait -PassThru`，結束代碼 0 表示通過，會在目前目錄產生測試截圖。可另執行 `python calendar/test.py` 和 `python calendar/test_r5.py` 驗證資料。編譯使用已附的資料，不需要連網重新產生。
-
-![深色模式](dark.png)
-
-![提醒](reminder.png)

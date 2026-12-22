@@ -1,0 +1,3 @@
+legacy/** linguist-vendored
+winrust-mod/*.rhai -text
+calendar/modulus.txt -text
